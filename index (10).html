@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandak - Health support for seniors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><h1>Sandak</h1><p>Your health support</p></div>
+  <div class="tools" aria-label="Reading options">
+    <button id="smaller" title="Smaller text">A-</button>
+    <button id="bigger" title="Bigger text">A+</button>
+    <button id="contrast" aria-pressed="false">High contrast</button>
+  </div>
+</header>
+<nav aria-label="Main">
+  <button data-view="home" class="on">Home</button>
+  <button data-view="ask">Ask Sandak</button>
+  <button data-view="devices">Medical devices</button>
+  <button data-view="insurance">Insurance</button>
+  <button data-view="why">Why insurance matters</button>
+</nav>
+
+<main>
+  <section id="home" class="view">
+    <h2>Welcome. What do you need today?</h2>
+    <div class="tiles">
+      <button class="tile" data-view="ask"><span class="ico">💬</span><b>Ask Sandak</b><small>Tell us how you feel</small></button>
+      <button class="tile" data-view="devices"><span class="ico">🩺</span><b>Medical devices</b><small>How to use them</small></button>
+      <button class="tile" data-view="insurance"><span class="ico">🛡️</span><b>Insurance</b><small>Your options in Egypt</small></button>
+      <button class="tile" data-view="why"><span class="ico">❓</span><b>Why insurance matters</b><small>Simple answers</small></button>
+    </div>
+    <p class="alert"><strong>Emergency?</strong> Call the ambulance on <strong>123</strong> right away.</p>
+  </section>
+
+  <section id="ask" class="view" hidden>
+    <h2>How are you feeling today?</h2>
+    <p class="lead">Write what is bothering you. Sandak will tell you if you should see a doctor, use a medical device, or rest with basic medication.</p>
+    <label for="q">Your question</label>
+    <textarea id="q" rows="4" placeholder="Example: My knee hurts when I climb the stairs."></textarea>
+    <p class="hint">Or press an example:</p>
+    <div class="chips">
+      <button class="chip">My back hurts when I stand for a long time.</button>
+      <button class="chip">My knee hurts when I climb the stairs.</button>
+      <button class="chip">I feel dizzy and I want to check my blood pressure.</button>
+    </div>
+    <button id="go" class="primary">Ask Sandak</button>
+    <div id="answer" role="status" aria-live="polite"></div>
+    <button id="listen" class="secondary" hidden>🔊 Listen to the answer</button>
+
+    <h3>Your earlier questions</h3>
+    <ul id="history"></ul>
+    <details>
+      <summary>Settings: Gemini API key</summary>
+      <p>The key is saved on the Node.js server, in the <code>settings</code> table of the database. It is never kept in the browser.</p>
+      <label for="key">Gemini API key</label>
+      <input id="key" type="password" autocomplete="off">
+      <button id="savekey" class="secondary">Save key</button> <span id="keymsg"></span>
+    </details>
+  </section>
+
+  <section id="devices" class="view" hidden>
+    <h2>Medical devices</h2>
+    <p class="lead">Simple steps for using common devices. Press a device to open it.</p>
+    <div id="deviceList" class="stack"></div>
+  </section>
+
+  <section id="insurance" class="view" hidden>
+    <h2>Health insurance in Egypt</h2>
+    <p class="lead">The main options in short. Always confirm details with the provider.</p>
+    <div id="insList" class="stack"></div>
+  </section>
+
+  <section id="why" class="view" hidden>
+    <h2>Why insurance matters</h2>
+    <p class="lead">Press a question to read the answer.</p>
+    <div id="faqList" class="stack"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Sandak gives general guidance only. It is not a diagnosis. Arabic version coming soon.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

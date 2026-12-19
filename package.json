@@ -1,0 +1,1 @@
+{ "name": "sandak", "version": "1.0.0", "description": "Sandak - Smart Medical Support Platform for Egyptian Seniors (TM471 Part B)", "main": "server.js", "scripts": { "start": "node server.js" }, "engines": { "node": ">=18" }, "license": "UNLICENSED" }
